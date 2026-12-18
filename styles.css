@@ -35,6 +35,7 @@
 }
 
 :root {
+  color-scheme: only light;
   --blagra-900: #26323d;
   --blagra-600: #4f5d6a;
   --blekgul-300: #eada9c;
