@@ -1,0 +1,424 @@
+/* Emma Atterfors, startsida. Färger och typografi enligt designsystemet "Emma Atterfors", spår B. */
+
+/* Archivo, självhostad (variabel, 100 till 900) */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("assets/fonts/archivo-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("assets/fonts/archivo-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("assets/fonts/archivo-latin-wght-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("assets/fonts/archivo-latin-ext-wght-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --blagra-900: #26323d;
+  --blagra-600: #4f5d6a;
+  --blekgul-300: #eada9c;
+  --papper: #f3f1e8;
+  --foto-grund: #cdc8c4; /* fotots bakgrundston, används som reservfärg bakom hero-fotot */
+  --slot-grund: #e2dfd0; /* bildplatsens ton tills riktig bild finns */
+
+  --papper-85: rgba(243, 241, 232, 0.85);
+  --papper-80: rgba(243, 241, 232, 0.8);
+  --papper-30: rgba(243, 241, 232, 0.3);
+  --blagra-30: rgba(38, 50, 61, 0.3);
+
+  --font: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-0: 0;
+  --pad-x: clamp(24px, 4.5vw, 64px);
+  --pad-y: clamp(72px, 8vw, 112px);
+  --hero-photo-x: 75%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--papper);
+  color: var(--blagra-900);
+  font-family: var(--font);
+  font-size: 18px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+[hidden] { display: none !important; }
+[id] { scroll-margin-top: 24px; }
+
+/* Inga horungar: balanserade rubriker, jämna brödtextrader */
+h1, h2, h3, h4, blockquote { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+h1, h2, h3, p, blockquote, figure { margin: 0; }
+h1, h2, h3 { font-weight: 600; }
+
+h1 { font-size: clamp(44px, 5.8vw, 84px); line-height: 1.02; letter-spacing: -0.02em; }
+h2 { font-size: clamp(34px, 3.9vw, 56px); line-height: 1.08; letter-spacing: -0.015em; }
+h3 { font-size: clamp(26px, 2.6vw, 30px); line-height: 1.15; }
+
+.eyebrow {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.eyebrow--yellow { color: var(--blekgul-300); }
+
+.lead { font-size: clamp(19px, 1.6vw, 22px); line-height: 1.5; max-width: 560px; }
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  z-index: 10;
+  padding: 12px 20px;
+  background: var(--blagra-900);
+  color: var(--papper);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip:focus { transform: none; }
+
+/* Knappar och länkar */
+.btn {
+  display: inline-block;
+  padding: 18px 36px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  border: 2px solid var(--blagra-900);
+  border-radius: var(--radius-0);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.btn--solid { background: var(--blagra-900); color: var(--papper); }
+.btn--outline { background: transparent; color: var(--blagra-900); }
+.btn--small { padding: 14px 28px; }
+.actions { display: flex; flex-wrap: wrap; gap: 16px; }
+
+.textlink {
+  display: inline-block;
+  padding: 6px 0;
+  border-bottom: 2px solid var(--blagra-900);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .btn--solid:hover { background: transparent; color: var(--blagra-900); }
+  .btn--outline:hover { background: var(--blagra-900); color: var(--papper); }
+  .textlink:hover { border-bottom-color: transparent; }
+  .card__link:hover { text-decoration: underline; text-underline-offset: 6px; }
+}
+
+/* Första blocket: foto utfallande bakom sidhuvud och hero */
+.first {
+  position: relative;
+  overflow: hidden;
+  min-height: 920px;
+  display: flex;
+  flex-direction: column;
+  background: var(--foto-grund);
+}
+.first picture { display: contents; }
+.first__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--hero-photo-x) 0;
+}
+
+.header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px var(--pad-x);
+}
+.header__logo { display: block; }
+.header__logo img { height: 48px; width: auto; }
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 40px;
+  font-size: 17px;
+  font-weight: 500;
+}
+.nav a { text-decoration: none; padding: 12px 0; }
+.nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.nav .btn { padding: 14px 28px; }
+.nav .btn:hover { text-decoration: none; }
+
+/* Menyknappen syns bara på smal skärm, se längst ner */
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  background: transparent;
+  color: var(--blagra-900);
+  border: 2px solid var(--blagra-900);
+  border-radius: var(--radius-0);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.menu-toggle__icon {
+  position: relative;
+  width: 20px;
+  height: 10px;
+}
+.menu-toggle__icon::before,
+.menu-toggle__icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.2s ease;
+}
+.menu-toggle__icon::before { top: 0; }
+.menu-toggle__icon::after { bottom: 0; }
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon::before { transform: translateY(4px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon::after { transform: translateY(-4px) rotate(-45deg); }
+
+.hero {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  padding: 48px var(--pad-x) 112px;
+}
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 660px;
+}
+.hero__text .actions { padding-top: 8px; }
+
+/* Sektioner */
+.section { padding: var(--pad-y) var(--pad-x); }
+.section--dark { background: var(--blagra-900); color: var(--papper); }
+.section--yellow { background: var(--blekgul-300); }
+.section__head { display: flex; flex-direction: column; gap: 20px; max-width: 760px; margin-bottom: clamp(40px, 5vw, 64px); }
+.section__head--row {
+  max-width: none;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(36px, 4.5vw, 56px);
+}
+
+/* Föreläsningskort */
+.cards { display: grid; grid-template-columns: 1fr; gap: clamp(20px, 2.5vw, 32px); }
+@media (min-width: 640px) {
+  /* Två kolumner: ett udda sista kort tar hela raden i stället för att lämna en lucka */
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) {
+  .cards { grid-template-columns: repeat(3, 1fr); }
+  .card:last-child:nth-child(odd) { grid-column: auto; }
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: clamp(28px, 3vw, 40px);
+  border: 1px solid var(--papper-30);
+  border-radius: var(--radius-0);
+}
+.card__no { font-size: 16px; font-weight: 600; color: var(--blekgul-300); }
+.card p { color: var(--papper-85); }
+.card__link { margin-top: auto; padding: 6px 0; color: var(--blekgul-300); font-weight: 600; text-decoration: none; }
+
+/* Om Emma */
+.about { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(40px, 6vw, 80px); }
+.about > * { flex: 1 1 400px; min-width: 0; }
+.about__text { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; flex-basis: 480px; }
+.about__text p:not(.eyebrow) { max-width: 600px; }
+.about .eyebrow { color: var(--blagra-600); }
+.slot {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--slot-grund);
+  color: var(--blagra-600);
+  font-size: 16px;
+}
+
+/* Citat */
+.quote__inner { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+.quote__mark { height: 80px; font-size: 160px; line-height: 0.7; font-weight: 600; color: var(--blekgul-300); }
+blockquote { font-size: clamp(26px, 2.9vw, 42px); line-height: 1.25; font-weight: 500; font-style: italic; }
+figcaption {
+  margin-top: 24px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blekgul-300);
+}
+
+/* Aktuellt */
+.news { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--blagra-900); }
+.news li { border-bottom: 1px solid var(--blagra-30); }
+.news a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 48px;
+  padding: clamp(24px, 2.6vw, 32px) 0;
+  text-decoration: none;
+}
+.news a:hover .news__title { text-decoration: underline; text-underline-offset: 6px; }
+.news__date { flex: 0 0 140px; font-size: 16px; color: var(--blagra-600); }
+.news__title { flex: 1 1 360px; min-width: 0; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.25; font-weight: 600; text-wrap: balance; }
+.news__kind { flex: 0 0 120px; font-size: 16px; font-weight: 600; color: var(--blagra-600); }
+
+/* Boka */
+.book { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 48px; padding-block: clamp(72px, 7vw, 96px); }
+.book__text { flex: 1 1 480px; max-width: 760px; display: flex; flex-direction: column; gap: 28px; }
+.book h2 { font-size: clamp(36px, 4.5vw, 64px); line-height: 1.05; letter-spacing: -0.02em; }
+.book .actions { padding-top: 8px; }
+.book__symbol { width: 280px; height: 280px; flex: 0 0 auto; }
+
+/* Sidfot */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 64px var(--pad-x);
+  background: var(--blagra-900);
+  color: var(--papper);
+}
+.footer__name { font-size: 24px; font-weight: 600; }
+.footer__sub { margin-top: 12px; color: var(--papper-80); }
+.footer__contact { display: flex; flex-direction: column; gap: 8px; color: var(--papper-85); }
+
+/* Mycket bred skärm: blocket växer med fotot så att Emma inte beskärs vid axlarna */
+@media (min-width: 1700px) {
+  .first { min-height: min(54vw, 1120px); }
+}
+
+/* Surfplatta liggande och liten laptop: smalare textspalt så att texten går fri från Emma */
+@media (min-width: 861px) and (max-width: 1199px) {
+  :root { --hero-photo-x: 62%; }
+  .first { min-height: 820px; }
+  .hero__text { max-width: 42vw; }
+  .hero__text .btn { padding-inline: 28px; }
+  .nav { gap: 12px 28px; }
+}
+
+/* Smal skärm (mobil, surfplatta stående): fotot hamnar under texten istället för bakom */
+@media (max-width: 860px) {
+  .first { min-height: 0; }
+  .first__photo {
+    position: relative;
+    inset: auto;
+    order: 3;
+    height: clamp(380px, 62vw, 520px);
+    object-position: 78% 0;
+  }
+  .header { padding-block: 20px; }
+  .hero { padding: 24px var(--pad-x) 48px; }
+  .hero__text { gap: 24px; }
+  .book__symbol { width: 160px; height: 160px; }
+  .slot { aspect-ratio: 4 / 3; }
+
+  /* Aktuellt: datum och typ på en rad, rubriken under */
+  .news a { gap: 8px 16px; }
+  .news__date, .news__kind { flex: 0 0 auto; }
+  .news__title { flex-basis: 100%; order: 3; }
+  .news__kind::before { content: "· "; }
+
+  /* Menyn fälls in bakom en knapp. Utan JavaScript ligger den kvar utfälld. */
+  .js .menu-toggle { display: inline-flex; }
+  .js .nav {
+    display: none;
+    flex: 1 0 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    font-size: 20px;
+    border-top: 2px solid var(--blagra-900);
+  }
+  .js .nav.is-open { display: flex; }
+  .js .nav a:not(.btn) { padding: 18px 0; border-bottom: 1px solid var(--blagra-30); }
+  .js .nav .btn { margin-top: 24px; padding: 18px 28px; font-size: 18px; }
+}
+
+/* Mobil: knapparna fyller bredden och raderna i Aktuellt staplas */
+@media (max-width: 560px) {
+  body { font-size: 17px; }
+  .actions { flex-direction: column; align-items: stretch; }
+  .quote__mark { height: 64px; font-size: 128px; }
+  .footer { padding-block: 48px; }
+}
+
+/* Minsta mobilerna: lite tajtare kort så att kortrubrikerna inte lämnar ett ensamt ord */
+@media (max-width: 340px) {
+  .card { padding: 22px; }
+  h3 { font-size: 23px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+
+@media print {
+  .menu-toggle, .nav, .skip { display: none !important; }
+  .first { min-height: 0; }
+}
